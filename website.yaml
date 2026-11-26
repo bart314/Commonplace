@@ -4,10 +4,10 @@ weken:
     titel: Ways of seeing
     nav:
       - practical: general
-      - reading: reading1
       - practical: practical2
       - reading: quotes
       - reading: images
+      - reading: videos
   week2: 
     titel: World and relations
     nav:

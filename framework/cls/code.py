@@ -2,6 +2,7 @@ import markdown
 from bs4 import BeautifulSoup
 from pathlib import Path
 from . import loaded_data
+from . import video_extension
 
 def create_index(week, index_contents):
     with open('framework/templates/week/index.tpl.html', 'r') as f:
@@ -70,7 +71,7 @@ def create_page(template_source, page_source, parent_dir):
     with open(page_source, 'r') as md:
         html = markdown.markdown(
             md.read(), 
-            extensions=['pymdownx.tabbed']
+            extensions=['pymdownx.tabbed', video_extension.VideoExtension()]
         )
 
     soup = BeautifulSoup(html, "html.parser")

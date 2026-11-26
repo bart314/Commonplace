@@ -293,3 +293,20 @@ h1 {
 .tabbed-set > input:checked + label + .tabbed-content {
     display: block;
 }
+
+/* FIGURES  */
+
+figure {
+  width:90vw;
+  display:flex;
+  flex-direction:column;
+
+  & img {
+    width:50%;
+  }
+
+  & figcaption {
+    text-align:center;
+  }
+  
+}

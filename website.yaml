@@ -1,5 +1,5 @@
 titel: demo website
-weken:
+weeks:
   week1: 
     titel: Ways of seeing
     nav:
@@ -18,4 +18,8 @@ legal:
   - rules
   - assessments
   - planning
+
+extra:
+  - imgs
+  - weeks/week-1/imgs
   

@@ -17,13 +17,13 @@ print('directory `site/` gemaakt')
 
 os.mkdir('site/weeks/')
 print('directory `site/weeks/` gemaakt')
-for w in range(1, len(loaded_data['weken'])+1):
+for w in range(1, len(loaded_data['weeks'])+1):
     print(f'werken aan week {w}')
     directory = f'site/weeks/week-{w}'
     os.mkdir(directory)
 
     index_contents = []
-    for onderdeel in loaded_data['weken'][f'week{w}']['nav']:
+    for onderdeel in loaded_data['weeks'][f'week{w}']['nav']:
         (page_type, page_content), = onderdeel.items()
         print(f'  werken aan pagina type {page_type}')
         if page_type not in ['reading','practical']:
@@ -32,7 +32,7 @@ for w in range(1, len(loaded_data['weken'])+1):
         
         try: 
             template = f'framework/templates/week/{page_type}.tpl.html'
-            source = f'src/week-{w}/{page_content}.md'
+            source = f'src/weeks/week-{w}/{page_content}.md'
             parent_dir = f'week-{w}'
             page, title, intro = create_page(template, source, parent_dir)
         except ValueError as e:
@@ -76,5 +76,15 @@ with open('site/index.html', 'w') as f:
 print('kopiëren van assets uit het framework')
 shutil.copytree('framework/assets/', 'site/assets/')
 
+print("kopiëren van de extra's")
+src = Path('src')
+dest = Path('site')
+for d in loaded_data['extra']:
+    shutil.copytree( 
+        src / d,
+        dest / d,
+        dirs_exist_ok=True
+    )
+    
 
 

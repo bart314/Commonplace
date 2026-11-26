@@ -10,13 +10,13 @@ def create_index(week, index_contents):
     index_tiles = ''.join([create_index_tile(x) for x in index_contents])
     page = page.replace('{{index_tiles}}', index_tiles)
     
-    with open(f'src/week-{week}/index.md', 'r') as md:
+    with open(f'src/weeks/week-{week}/index.md', 'r') as md:
         html = markdown.markdown(md.read())
 
     index_image = '../../assets/images/week-one.svg'
 
     page = page.replace('{{weeknummer}}', str(week))
-    page = page.replace('{{titel}}', loaded_data['weken'][f'week{week}']['titel'])
+    page = page.replace('{{titel}}', loaded_data['weeks'][f'week{week}']['titel'])
     page = page.replace('{{content}}', html)
     page = page.replace('{{index_image}}', index_image)
     return page
@@ -71,7 +71,11 @@ def create_page(template_source, page_source, parent_dir):
     with open(page_source, 'r') as md:
         html = markdown.markdown(
             md.read(), 
-            extensions=['pymdownx.tabbed', video_extension.VideoExtension()]
+            extensions=[
+                'pymdownx.tabbed', 
+                'markdown_captions',
+                video_extension.VideoExtension()
+            ]
         )
 
     soup = BeautifulSoup(html, "html.parser")

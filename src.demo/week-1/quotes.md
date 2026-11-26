@@ -14,7 +14,10 @@ We can also have it over more lines.
 > Die Welt is alles was der Fall ist.
 > Die Welt is alles was der Fall ist.
 
-Of course, we can also put in images.
-![A nice chicken](https://www.bartbarnard.nl/media/kip.png)
+Or use quotes in its original and translation:
 
-End of file
+=== "DE"
+    > Die Welt ist alles was der Fall ist
+
+=== "NL"
+    > De wereld is alles wat het geval is

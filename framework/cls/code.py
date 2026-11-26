@@ -1,5 +1,6 @@
 import markdown
 from bs4 import BeautifulSoup
+from pathlib import Path
 from . import loaded_data
 
 def create_index(week, index_contents):
@@ -10,10 +11,13 @@ def create_index(week, index_contents):
     
     with open(f'src/week-{week}/index.md', 'r') as md:
         html = markdown.markdown(md.read())
-    
+
+    index_image = '../../assets/images/week-one.svg'
+
     page = page.replace('{{weeknummer}}', str(week))
     page = page.replace('{{titel}}', loaded_data['weken'][f'week{week}']['titel'])
     page = page.replace('{{content}}', html)
+    page = page.replace('{{index_image}}', index_image)
     return page
 
 
@@ -64,7 +68,10 @@ def create_page(template_source, page_source, parent_dir):
         page = f.read()
     
     with open(page_source, 'r') as md:
-        html = markdown.markdown(md.read())
+        html = markdown.markdown(
+            md.read(), 
+            extensions=['pymdownx.tabbed']
+        )
 
     soup = BeautifulSoup(html, "html.parser")
     title = soup.find("h1", recursive=False)

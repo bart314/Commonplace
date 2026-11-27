@@ -4,6 +4,15 @@ from pathlib import Path
 from . import loaded_data
 from . import video_extension
 
+def get_image(title):
+    image = f'{title.replace(' ', '-').lower()}.jpeg'
+
+    check = Path(f'site/imgs/{image}')
+    if check.exists():
+        return f'imgs/{image}'
+    else:
+        return None
+
 def create_index(week, index_contents):
     with open('framework/templates/week/index.tpl.html', 'r') as f:
         page = f.read()
@@ -25,6 +34,14 @@ def create_index(week, index_contents):
 def create_index_tile(contents, in_week=True):
     page_type, page_link, page_title, page_intro = contents
     assets_link = '../../' if in_week else ''
+    tile_image = f'{page_title.replace(' ', '-').lower()}.jpeg'
+
+    check = Path(f'site/imgs/{tile_image}')
+    if check.exists():
+        tile_image = f'{assets_link}imgs/{tile_image}'
+    else:
+        tile_image = f'{assets_link}assets/images/{page_type}.svg'
+
     with open('framework/templates/tile.tpl.html', 'r') as f:
         tile = f.read()
 
@@ -37,6 +54,7 @@ def create_index_tile(contents, in_week=True):
     tile = tile.replace('{{page_type}}', page_type)
     tile = tile.replace('{{page_title}}', page_title)
     tile = tile.replace('{{page_intro}}', page_intro)
+    tile = tile.replace('{{tile_image}}', tile_image)
     return tile
 
 def create_main_index(legal_contents):
@@ -87,11 +105,18 @@ def create_page(template_source, page_source, parent_dir):
         
     title_content = title.get_text()
     intro_content = intro.get_text()
+    page_image = get_image(title_content)
+    if (page_image) is None:
+        page_image = "../../assets/images/reading.svg"
+    else:
+        page_image = f'../../{page_image}'
+
     page = page.replace('{{title}}', title_content)
     page = page.replace('{{intro}}', intro_content)
     page = page.replace('{{parent_dir}}', parent_dir.replace('-', ' ').capitalize())
     title.decompose()
     intro.decompose()
     page = page.replace('{{content}}', soup.prettify())
+    page = page.replace('{{page_image}}', page_image)
     
     return page, title_content, intro_content

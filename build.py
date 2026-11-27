@@ -15,6 +15,17 @@ except :
 os.mkdir('site')
 print('directory `site/` gemaakt')
 
+if 'extra' in loaded_data:
+    print("kopiëren van de extra's")
+    src = Path('src')
+    dest = Path('site')
+    for d in loaded_data['extra']:
+        shutil.copytree( 
+            src / d,
+            dest / d,
+            dirs_exist_ok=True
+        )
+
 os.mkdir('site/weeks/')
 print('directory `site/weeks/` gemaakt')
 for w in range(1, len(loaded_data['weeks'])+1):
@@ -76,15 +87,7 @@ with open('site/index.html', 'w') as f:
 print('kopiëren van assets uit het framework')
 shutil.copytree('framework/assets/', 'site/assets/')
 
-print("kopiëren van de extra's")
-src = Path('src')
-dest = Path('site')
-for d in loaded_data['extra']:
-    shutil.copytree( 
-        src / d,
-        dest / d,
-        dirs_exist_ok=True
-    )
+
     
 
 

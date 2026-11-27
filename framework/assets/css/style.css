@@ -211,8 +211,8 @@ h1 {
   color: var(--muted);
   font: normal .78rem var(--sans);
 }
-.article-layout figure { margin: 2rem 0; }
-.article-layout figure img { display: block; width: 100%; height: auto; }
+/* .article-layout figure { margin: 2rem 0; } */
+/* .article-layout figure img { display: block; width: 100%; height: auto; } */
 .article-layout figcaption { margin-top: .45rem; color: var(--muted); font-size: .78rem; }
 .video {
   position: relative;
@@ -297,9 +297,11 @@ h1 {
 /* FIGURES  */
 
 figure {
-  width:90vw;
+  width:90%;
   display:flex;
   flex-direction:column;
+  flex-wrap:wrap;
+  align-items:center;
 
   & img {
     width:50%;
